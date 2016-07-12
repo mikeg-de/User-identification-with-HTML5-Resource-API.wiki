@@ -6,11 +6,11 @@ Features
 * Appends a resource to the DOM
 * Check it’s timing metrics
 * Pushed an event in the Google Tag Manager data layer
+* GTM: Feature check to prevent JS-errors (http://caniuse.com/#feat=resource-timing)
 
 Upcoming
 * Usage modes debug with console logs, verification with events and production with user ID
-* setting a user ID
-* feature check to prevent JS-errors (http://caniuse.com/#feat=resource-timing)
+* setting a user ID in GTM
 
 Notes
 * A distinct resource must be know and set
@@ -18,3 +18,25 @@ Notes
 * GTM firing rule required to check session cookie to prevent double
 checks
 * console logs are currently used for verification
+
+Check if resource Timing API is available
+To prevent undesired JavaScript errors it must be verified if the Resource Timing API is available. In the Google Tag manager this could be archived with a custom JavaScript variable which contains the following code:
+
+`function checkResourceTiming() {
+	try {
+		if( !(/MSIE (\d.\d+);/.test(navigator.userAgent) || window.performance.getEntriesByType === undefined) ) {
+          return true;
+        }
+	}
+
+	catch(err) {
+	}
+}`
+
+Plus a firing rule checking for a first party cookie to prevent multiple executions. Here is the firing rule:
+Event: Page view
+Trigger: Page view
+
+Fire On
+1st condition: "Set Session Cookie" equals undefined
+2nd condition: "Feature check - Resource Timing API" equals true
