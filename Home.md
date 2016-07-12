@@ -1,3 +1,6 @@
+![1st Load without cache](https://s31.postimg.org/cvvf9qmjb/1st_load_no_cache.jpg)
+![2nd load with deleted cookie](https://s31.postimg.org/cx5d35od3/2nd_load_with_deleted_cookie.jpg)
+
 Assuming internal traffic has to access a specific login page a distinct resource or it’s connection information (either DNS or even SSL) should cached. By catching this resource and checking it's timing metrics through the HTML5 Resource Timing API it could be verified if a user has visited this site. Checking is limited by the caching settings.
 
 Here is an example resource: https://www.facebook.com/rsrc.php/v2/yx/r/krVStNVwu9p.png
