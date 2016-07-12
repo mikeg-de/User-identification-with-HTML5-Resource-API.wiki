@@ -25,16 +25,16 @@ checks
 Check if resource Timing API is available
 To prevent undesired JavaScript errors it must be verified if the Resource Timing API is available. In the Google Tag manager this could be archived with a custom JavaScript variable which contains the following code:
 
-`function checkResourceTiming() {
-	try {
-		if( !(/MSIE (\d.\d+);/.test(navigator.userAgent) || window.performance.getEntriesByType === undefined) ) {
-          return true;
-        }
-	}
+`function checkResourceTiming() {`
+	`try {`
+		`if( !(/MSIE (\d.\d+);/.test(navigator.userAgent) || window.performance.getEntriesByType === undefined) ) {`
+          `return true;`
+        `}`
+	`}`
 
-	catch(err) {
-	}
-}`
+	`catch(err) {`
+	`}`
+`}`
 
 Plus a firing rule checking for a first party cookie to prevent multiple executions. Here is the firing rule:
 Event: Page view
